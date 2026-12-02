@@ -1,19 +1,18 @@
 workflows:
   android-apk:
     name: Murod Play APK
-    instance_type: mac_mini_m1
     max_build_duration: 45
     environment:
       java: 17
       vars:
-        GRADLE_VERSION: '8.5'
+        GRADLE_VERSION: "8.5"
     scripts:
       - name: Build debug APK
         script: |
           set -e
           cd $CM_BUILD_DIR
           echo "SDK: $ANDROID_SDK_ROOT"
-          wget -q https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip -O /tmp/g.zip
+          if command -v wget >/dev/null 2>&1; then wget -q -O /tmp/g.zip "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"; else curl -sSL -o /tmp/g.zip "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"; fi
           unzip -q /tmp/g.zip -d /tmp
           export PATH=/tmp/gradle-$GRADLE_VERSION/bin:$PATH
           gradle -v
